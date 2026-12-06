@@ -49,6 +49,29 @@ export function buildMachine(parent: THREE.Object3D, st: Stations, photos: THREE
   const plate = plane(drawer, 0.5, 0.1, new THREE.MeshStandardMaterial({ map: labelTexture('PAPER MAGAZINE', 512, 100, '#fcd34d', '#111', 'bold 52px Arial') }), -3.0, 0.62, FZ + 0.145);
   plate.castShadow = false;
   st.tag(drawer, 'paper');
+  // papildomos Noritsu QSS 3201SD priekinės detalės: kasetės, aptarnavimo dangčiai ir ventiliacija
+  const cassetteMat = mat(0xb9c1c8, 0.48, 0.18);
+  const cassetteDark = mat(0x303b49, 0.5, 0.25);
+  // Apatinė popieriaus kasetė ir jos fiksavimo rankena
+  box(A, 1.48, 0.22, 0.28, cassetteMat, -3.55, 0.23, FZ + 0.17);
+  box(A, 1.18, 0.045, 0.035, cassetteDark, -3.55, 0.35, FZ + 0.325);
+  box(A, 0.42, 0.055, 0.045, M.chrome, -3.55, 0.19, FZ + 0.34);
+  // Kasetės pločio žymėjimas
+  const widthLabel = plane(A, 0.46, 0.13, new THREE.MeshBasicMaterial({ map: labelTexture('10×15 / 15×21', 512, 144, '#263449', '#f8fafc', 'bold 42px Arial') }), -3.55, 0.48, FZ + 0.19);
+  widthLabel.castShadow = false;
+  // Aptarnavimo dangčiai su atskyrimo siūlėmis
+  box(A, 0.52, 0.48, 0.025, panelM, -4.28, 0.88, FZ + 0.018);
+  box(A, 0.025, 0.38, 0.018, cassetteDark, -4.02, 0.88, FZ + 0.035, false);
+  box(A, 0.025, 0.38, 0.018, cassetteDark, -4.54, 0.88, FZ + 0.035, false);
+  cyl(A, 0.018, 0.018, 0.12, M.chrome, -4.28, 0.88, FZ + 0.055).rotation.x = Math.PI / 2;
+  // Ventiliacijos grotelės šone
+  for (let i = 0; i < 8; i++) {
+    box(A, 0.34, 0.018, 0.018, cassetteDark, -2.72, 0.55 + i * 0.075, -5.98, false);
+  }
+  // Įspėjamasis lipdukas prie techninio skyriaus
+  const warning = plane(A, 0.24, 0.16, new THREE.MeshBasicMaterial({ map: labelTexture('HOT', 256, 160, '#facc15', '#111827', 'bold 78px Arial') }), -4.28, 1.18, FZ + 0.04);
+  warning.castShadow = false;
+
   // ekspozicijos langas
   box(A, 1.0, 0.36, 0.03, M.black, -3.6, 0.98, FZ + 0.01);
   const stripM = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, emissive: 0x3b82f6, emissiveIntensity: 0.4 });
@@ -143,6 +166,14 @@ export function buildMachine(parent: THREE.Object3D, st: Stations, photos: THREE
     st.tag(grp, chemSt[k]);
     st.hit(chemSt[k], grp, 0.55, 1.4, 0.6, x, 0.9, -4.4);
   });
+  // Procesoriaus priekinės aptarnavimo durelės ir atskiri chemijos kontūrai
+  box(B, 0.56, 0.62, 0.035, panelM, -0.38, 0.76, FZ + 0.025);
+  box(B, 0.48, 0.045, 0.025, cassetteDark, -0.38, 1.04, FZ + 0.05);
+  box(B, 0.48, 0.045, 0.025, cassetteDark, -0.38, 0.49, FZ + 0.05);
+  for (let i = 0; i < 5; i++) box(B, 0.22, 0.018, 0.018, M.darkgrey, -0.38, 0.63 + i * 0.065, FZ + 0.055, false);
+  const procLabel = plane(B, 0.42, 0.12, new THREE.MeshBasicMaterial({ map: labelTexture('PROCESSOR', 512, 144, '#263449', '#f8fafc', 'bold 44px Arial') }), -0.38, 1.18, FZ + 0.03);
+  procLabel.castShadow = false;
+
   // geltonas įspėjamasis lipdukas
   box(B, 0.34, 0.2, 0.01, M.yellow, -2.2, 1.2, FZ + 0.01, false);
 

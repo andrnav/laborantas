@@ -24,6 +24,8 @@ export function makeCallDialog(g: Game, p: Pending): Dialog {
       'Andriau, labas, čia Reginys! Ar mano nuotraukos jau atspausdintos? Klientė stovi priešais mane ir žiūri taip… Spausk greičiau, prašau!',
       'Andriau, čia vėl aš, Reginys! Man tos nuotraukos reikia VAKAR. Gali spausdinti greičiau?',
       'Labas, Andriau! Reginys. Jeigu dar nespausdini – pradėk, jeigu spausdini – spausk greičiau. 🙏',
+      'Andriau, klientė jau trečią kartą klausia, ar nuotraukos paruoštos. Aš jau jai rodau tuščią voką, gelbėk!',
+      'Čia Reginys. Tik primenu, kad mano užsakymas skubus. Žinau, kad visi skubūs, bet mano dar skubesnis!',
     ];
     return {
       name: 'Reginys',
@@ -99,7 +101,11 @@ export function makeCallDialog(g: Game, p: Pending): Dialog {
       role: 'mokyklų fotografai · ☎️',
       icon: '📸',
       color: '#22c55e',
-      text: 'Čia RV fotografai. Kada nuskenuosi mūsų kadrus? Ir kada mokyklines nuotraukas pagaminsi? Mokyklos jau skambina mums!',
+      text: variant === 1
+        ? 'RV foto. Mokyklinės nuotraukos jau vakar turėjo būti paruoštos. Mokyklos skambina, tėvai klausia, o mes skambinam tau!'
+        : variant === 2
+          ? 'Čia RV. Ar jau nuskenavai kadrus? Reikia dar šiandien, nes rytoj mokykloje fotografavimas.'
+          : 'Čia RV fotografai. Kada nuskenuosi mūsų kadrus? Ir kada mokyklines nuotraukas pagaminsi? Mokyklos jau skambina mums!',
       options: [
         {
           text: 'Mokyklines pagaminsiu šiandien!',
@@ -131,7 +137,11 @@ export function makeCallDialog(g: Game, p: Pending): Dialog {
     role: 'fotografas · ☎️',
     icon: '🧑‍💼',
     color: '#38bdf8',
-    text: `Čia Gytis. Įkėliau skanus. Nuskenuoti prašo kadrus, būtinai iki ${fmtTime(dl)}! Ir nepamiršk įkelti į serverį!`,
+    text: variant === 1
+    ? `Andriau, čia Gytis. Skanai jau serveryje. Tik nepamiršk jų nuskenuoti iki ${fmtTime(dl)}, nes fotografas jau važiuoja pas klientą!`
+    : variant === 2
+      ? `Labas, Gytis. Įkėliau kadrus. Man svarbu, kad iki ${fmtTime(dl)} jie būtų ne tik nuskenuoti, bet ir įkelti į serverį. Ačiū!`
+      : `Čia Gytis. Įkėliau skanus. Nuskenuoti prašo kadrus, būtinai iki ${fmtTime(dl)}! Ir nepamiršk įkelti į serverį!`,
     options: [
       {
         text: `Supratau, iki ${fmtTime(dl)} būtinai!`,
@@ -196,6 +206,22 @@ const CHATS: Record<GirlKey, ChatSeed[]> = {
       ],
     },
     {
+      text: 'Andriau, ateik! Klientas atsiuntė 600 nuotraukų, bet parašė „atrinkit gražiausias“. Kaip manai, kiek čia gražiausių?',
+      options: [
+        { t: 'Visos 600 yra šedevrai.', reply: 'Tu moki nuraminti. Klientui pasakysiu, kad visos meniškos.', relief: 13, dur: 2.8 },
+        { t: 'Paliekam 599, viena mirksi.', reply: 'Hahaha, gerai, tą vieną ištrinsiu!', relief: 17, dur: 3.2 },
+        { t: 'Duok man tik 10 minučių tylos.', reply: 'Gerai, bet po 10 minučių vėl kviesiu!', relief: 1, dur: 1.1, tone: 'bad' },
+      ],
+    },
+    {
+      text: 'Andriau, klientė parašė „padarykit kaip praeitą kartą“. Aš net nežinau, kas buvo praeitą kartą. Tu prisimeni?',
+      options: [
+        { t: 'Praeitą kartą buvo gerai, kartojam.', reply: 'Puiku. Kartais pasitikėjimas savimi svarbiau už faktus.', relief: 14, dur: 2.5 },
+        { t: 'Paklauskim klientės.', reply: 'Logiška. Kodėl aš pati apie tai nepagalvojau?', relief: 10, dur: 2 },
+        { t: 'Aš vos prisimenu, ką vakar spausdinau.', reply: 'Tada mūsų atmintis vienodo lygio.', relief: 7, dur: 1.5 },
+      ],
+    },
+    {
       text: 'Pažiūrėk, kokį šuniuką klientė atsinešė nuotraukai! Ateik, nes verta!',
       options: [
         { t: 'Aww, koks mielas!', reply: 'Ar matai tas ausis?! Aš tuoj apsiverksiu. 🐶', relief: 20, dur: 3.6, tone: 'good' },
@@ -204,6 +230,14 @@ const CHATS: Record<GirlKey, ChatSeed[]> = {
     },
   ],
   paulina: [
+    {
+      text: 'Andriau, Gabrielė vėl sako, kad aš per garsiai kalbu. Bet ji pati kalba garsiau už mane!',
+      options: [
+        { t: 'Aš girdžiu jus net prie Noritsu.', reply: 'Matai! Aš sakiau, kad čia normalus garsumas.', relief: 16, dur: 3.5 },
+        { t: 'Gal susitariam dėl tylos penkioms minutėms?', reply: 'Penkioms? Mes tiek net neištversim.', relief: 8, dur: 2 },
+        { t: 'Aš įjungsiu ausines.', reply: 'Nedrįsk! Tada neturėsim kam pasakoti naujienų.', relief: 11, dur: 2.2 },
+      ],
+    },
     {
       text: 'Andriau, ateik pažiūrėti, ar šitas užsakymas gerai sudėtas? Aš nelabai suprantu…',
       options: [
@@ -221,6 +255,30 @@ const CHATS: Record<GirlKey, ChatSeed[]> = {
       ],
     },
     {
+      text: 'Andriau, Gabrielė sako, kad mano užsakymas sudėtas ne taip. Aš sakau, kad sudėtas gerai. Ateik būti teisėju.',
+      options: [
+        { t: 'Abi teisios, tik skirtingose visatose.', reply: 'Gabrielė: „Girdėjai? Jis mano pusėje.“ Aš: „Ne, jis diplomatas!“', relief: 18, dur: 4 },
+        { t: 'Parodykit užsakymą, patikrinsiu.', reply: 'Gerai, teisėjas atvyko. Tik be baudų, prašau.', relief: 10, dur: 3 },
+        { t: 'Aš neisiu į jūsų konfliktą.', reply: 'Per vėlu, jau įtrauktas. 😄', relief: 4, dur: 1.2 },
+      ],
+    },
+    {
+      text: 'Andriau, mano kompiuteris šiandien lėtesnis už tavo Noritsu. Gal gali pažiūrėti?',
+      options: [
+        { t: 'Perkraukim, kol dar neužstrigo ir jis.', reply: 'Tik ne abu vienu metu, nes liksim be darbo.', relief: 12, dur: 2.4 },
+        { t: 'Uždaryk 38 atidarytus langus.', reply: 'Čia ne 38, čia 39. Vienas labai svarbus!', relief: 14, dur: 2.5 },
+        { t: 'Prašyk Gabrielės, ji IT skyrius.', reply: 'Ji pati manęs prašo pagalbos. Mes čia visi IT skyrius.', relief: 6, dur: 1.5 },
+      ],
+    },
+    {
+      text: 'Andriau, klientas atsiuntė failą „galutinis_FINAL_tikrai2.jpg“. Ar čia tikrai galutinis?',
+      options: [
+        { t: 'Bus dar bent trys galutiniai.', reply: 'Aš irgi taip nujaučiu. Jau atėjo FINAL3.', relief: 16, dur: 2.5 },
+        { t: 'Spausdinam paskutinį atsiųstą.', reply: 'Drąsus sprendimas. Užfiksuoju istorijai.', relief: 8, dur: 1.8 },
+        { t: 'Pavadinimas skamba įtartinai.', reply: 'Teisingai, dar yra „galutinis_naujas tikrai paskutinis“.', relief: 12, dur: 2 },
+      ],
+    },
+    {
       text: 'Andriau, klientas klausia: ar galima viską iki rytojaus? Aš nežinau ką sakyti!',
       options: [
         { t: 'Sakyk: „Galime“.', reply: 'Tikrai? Kaip gerai, tu tikrai pavargsi…', relief: 3, dur: 1.6 },
@@ -230,6 +288,14 @@ const CHATS: Record<GirlKey, ChatSeed[]> = {
     },
   ],
   vakare: [
+    {
+      text: 'Andriau, Novakopa vėl atvežė puodelių dėžes taip, lyg mėtytų jas į krepšį. Vienas jau skamba įtartinai.',
+      options: [
+        { t: 'Patikrinsim, gal dar sveikas.', reply: 'Jei sudužęs, tą dėžę jie patys ir susirinks. Aš jau pavargau.', relief: 12, dur: 3 },
+        { t: 'Bent jau pristatė su sportiniu azartu.', reply: 'Labai juokinga. Kitą kartą tegu mėto į savo automobilį.', relief: 8, dur: 2 },
+        { t: 'Aš prie Noritsu, čia ne mano puodeliai.', reply: 'Kai reikės šluoti šukes, staiga taps ir tavo.', relief: 1, dur: 1.2, tone: 'bad' },
+      ],
+    },
     {
       text: 'Andriau, ar tinka šitas rėmelis? Klientė nori, kad atrodytų „brangiai, bet pigiai“.',
       options: [
@@ -244,6 +310,14 @@ const CHATS: Record<GirlKey, ChatSeed[]> = {
         { t: 'Einam, penkios minutės!', reply: 'Va ir gerai. Čia mums abiem reikia.', relief: 22, dur: 5.5, tone: 'good' },
         { t: 'Aš jau buvau neseniai.', reply: 'Na gerai, aš viena…', relief: 6, dur: 1.4 },
         { t: 'Nueik pas Paulina – ji su vape.', reply: 'Paulina vėl garuoja, aš to nemėgstu!', relief: 3, dur: 1.4 },
+      ],
+    },
+    {
+      text: 'Andriau, klientė nori rėmelio „tokio kaip Pinterest“, bet nerodo jokios nuotraukos. Kaip man atspėti?',
+      options: [
+        { t: 'Užmerk akis ir rinkis iš širdies.', reply: 'Jei nepatiks, sakysiu, kad taip liepė širdis.', relief: 13, dur: 2.5 },
+        { t: 'Paprašyk bent vieno pavyzdžio.', reply: 'Per daug logiška. Tuoj parašysiu jai.', relief: 11, dur: 2 },
+        { t: 'Padaryk visus rėmelius ir tegu renkasi.', reply: 'Tu nori, kad aš čia iki Kalėdų likčiau?', relief: 5, dur: 1.4 },
       ],
     },
     {

@@ -768,7 +768,7 @@ export class Game {
     if (!opts.length) return false;
     const c = wpick(opts);
     if (c.who === 'Gytis') this.gytisCalls++;
-    const data: Record<string, unknown> = { caller: c.who, wants: Math.random() < 0.5 ? 'darker' : 'lighter', variant: rint(0, 2) };
+    const data: Record<string, unknown> = { caller: c.who, wants: Math.random() < 0.5 ? 'darker' : 'lighter', variant: rint(0, 4) };
     this.addPending(c.mobile ? 'mobile' : 'phone', c.who, 'phone', c.mobile ? 24 : 28, data);
     return true;
   }
@@ -782,10 +782,10 @@ export class Game {
     this.addPending('girl', GIRL_NAME[c.k], c.k, 30, {});
     const lines =
       c.k === 'gabriele'
-        ? ['Andriau, ateik pažiūrėti!', 'Andriau! Ateik čia!', 'Ateik, ką parodysiu!']
+        ? ['Andriau, ateik pažiūrėti!', 'Andriau! Ateik čia!', 'Ateik, ką parodysiu!', 'Andriau, čia skubus reikalas. Beveik skubus.', 'Turi minutę? Turi, aš jau matau.']
         : c.k === 'paulina'
-          ? ['Andriau, ateik pažiūrėti!', 'Ei, Andriau, trumpam!']
-          : ['Andriau, ateik pakalbėti!', 'Ateik, ką pasakysiu!'];
+          ? ['Andriau, ateik pažiūrėti!', 'Ei, Andriau, trumpam!', 'Andriau, turiu tau parodyti vieną dalyką!', 'Ateik, kol Gabrielė negirdi!', 'Andriau, gelbėk, reikia tavo nuomonės!']
+          : ['Andriau, ateik pakalbėti!', 'Ateik, ką pasakysiu!', 'Andriau, turiu naujienų iš rėminimo fronto.', 'Ateik trumpam, kol dar niekas neprašė skubiai!'];
     this.shout(c.k, pick(lines), 3.6);
     sfx.warn();
     return true;
